@@ -1,0 +1,8 @@
+/target
+/out
+/_qa
+/BRIEF.txt
+/RESUME.txt
+*.log
+.bash_harness/
+/FIX_QA.txt

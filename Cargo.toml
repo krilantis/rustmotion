@@ -1,0 +1,11 @@
+[package]
+name = "rustmotion"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Rustmotion: a lean Rust-native video-as-code engine with deterministic frame/plate export and ffmpeg encoding"
+
+[dependencies]
+tiny-skia = "0.11"
+ab_glyph = "0.2"
+rayon = "1.10"
