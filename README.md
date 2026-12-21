@@ -306,6 +306,34 @@ The suite covers:
 
 ---
 
+## Cinetic effects and pace review
+
+Compositing effects and timing ideas ported from
+[Cinetic](https://github.com/Leonxlnx/cinetic) (MIT, (c) 2026 Leonxlnx) — an
+independent Rust re-implementation for Rustmotion; no Cinetic code, media or
+font files are included. See `THIRD_PARTY_NOTICES.md` and
+`/srv/rustizer-tasks/CINETIC_PORT_OUT.md` for the port table.
+
+| Module | What it gives you |
+|---|---|
+| `fx` | Eight effects on premultiplied RGBA `Plate` buffers: `coarse_cut` (resolution cut), `Front` + `front_cut` (advancing matte ordered by a field or silhouette distance, with a moving rim), `split` (open a seam), `bands` (moving bands), `Transfer` (ink becomes points and lands), `rack` (arrive into focus), `stamp` (project an RGBA tile with shutter exposure), `spill` (light spread in linear light), plus `matte` / `over`. Exact endpoint copies at `t <= 0` and `t >= 1`; deterministic (SplitMix64 seeds). |
+| `motion` | Timing and layout helpers: `travel`, `arrive`, `settle`, `sharp_ease`, `smooth`, `beat_frame`, `exchange`, `sweep`, `ridge`, `row`/`Span`, `Polyline`. |
+| `tempo` | Pace review: sample a plate sequence every 100 ms, compare with 200 ms earlier (>16 code-value change), report quiet runs, review windows and the strongest passage. |
+| `cinetic_demo` | 8 s showcase film (640x360, 30 fps, 240 frames): one 1-second shot per effect, original plates and copy, every caption fades out. |
+
+```bash
+rustmotion cinetic --out out/cinetic_demo          # render the 8-effect showcase
+rustmotion tempo --plates-dir out/cinetic_demo/plates --out out/cinetic_demo/pace.json
+```
+
+Timings and direction notes adopted from Cinetic (trials at 60 fps; scale to
+your rate): a small arrival within 0.25 s, a variation 0.25–0.55 s later, a
+composition change within 0.8–1.4 s, then one payoff; keep one place to read;
+let a two-frame handover be checked frame by frame; no permanent on-screen
+text in demos.
+
+---
+
 ## Design notes
 
 - **Even dimensions.** H.264's `yuv420p` subsamples chroma 2×2, so `CompositionConfig::new`

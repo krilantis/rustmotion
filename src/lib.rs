@@ -67,10 +67,14 @@
 #![warn(missing_debug_implementations)]
 
 pub mod canvas;
+pub mod cinetic_demo;
 pub mod demo;
 pub mod easing;
 pub mod encoder;
+pub mod fx;
+pub mod motion;
 pub mod renderer;
+pub mod tempo;
 pub mod text;
 pub mod timeline;
 
